@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Suivi de mes commandes</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>📦 Mes commandes <span class="version-badge">V8.3 SQLite</span></h1>
+      <p>Les colis arrivés au locker sont affichés en priorité.</p>
+    </div>
+    <div class="header-actions">
+      <button id="showActiveBtn" class="view-btn selected" onclick="showView('active')">Commandes</button>
+      <button id="showArchivesBtn" class="view-btn" onclick="showView('archives')">Archives <span id="archiveCount">0</span></button>
+      <button id="refreshAllBtn" onclick="refreshAll()">Actualiser tout</button>
+      <form method="post" action="/logout"><button class="logout-btn" type="submit">Déconnexion</button></form>
+    </div>
+  </header>
+
+  <section id="freshnessBanner" class="freshness-banner stale">
+    <div class="freshness-icon">⏳</div>
+    <div class="freshness-copy">
+      <strong id="freshnessTitle">Vérification des données…</strong>
+      <span id="freshnessDetail">Chargement de la dernière actualisation.</span>
+    </div>
+    <button id="freshnessRefreshBtn" onclick="refreshAll()">↻ Actualiser maintenant</button>
+  </section>
+
+  <section class="card form">
+    <input id="name" placeholder="Nom de l’article ou numéro de commande">
+    <input id="email" type="email" placeholder="E-mail associé au code de retrait">
+    <input id="url" type="url" placeholder="Colle le lien Hacoo ici">
+    <button onclick="addOrder()">Ajouter la commande</button>
+  </section>
+
+  <section id="tripAdvice" class="trip-advice"></section>
+
+  
+
+  <section id="learningStats" class="learning-stats card">Historique d’apprentissage : chargement…</section>
+  <section id="summary" class="summary"></section>
+  <section id="locationSummary" class="location-summary hidden"></section>
+
+  <section class="toolbar card">
+    <input id="search" placeholder="Rechercher un article, un e-mail, un statut ou un locker…" oninput="render()">
+    <select id="sort" onchange="render()">
+      <option value="priority">Priorité retrait</option>
+      <option value="newest">Commandes les plus récentes</option>
+      <option value="status">Trier par statut</option>
+    </select>
+  </section>
+
+  <div id="activeFilter" class="active-filter"></div>
+  <section id="orders" class="orders"><div class="empty">Chargement…</div></section>
+  <section id="archivesPanel" class="orders hidden"><div class="empty">Chargement des archives…</div></section>
+
+  <p class="foot">Actualisation automatique adaptative : espacée quand le colis est loin, environ toutes les heures dès le départ du centre de distribution, puis de nouveau espacée une fois prêt au ramassage. En cas d’échec de Hacoo, le dernier statut fiable est conservé et un avertissement apparaît. Le conseil de retrait attend au maximum trois jours après l’arrivée du premier colis, puis recommande un retrait le quatrième jour. L’application observe aussi si d’autres colis arrivent souvent pendant cette période. Le délai de retrait commence au premier « Prêt pour le ramassage par le client » situé après « Envoi en cours de livraison ».</p>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

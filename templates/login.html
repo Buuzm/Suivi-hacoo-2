@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Connexion — Suivi Hacoo</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="login-page">
+  <main class="login-shell">
+    <section class="login-card">
+      <div class="login-logo">📦</div>
+      <h1>Suivi Hacoo</h1>
+      <p>Connectez-vous pour accéder à vos commandes.</p>
+      {% if error %}<div class="login-error">{{ error }}</div>{% endif %}
+      <form method="post">
+        <label>Identifiant</label>
+        <input name="username" autocomplete="username" value="{{ username }}" required>
+        <label>Mot de passe</label>
+        <input name="password" type="password" autocomplete="current-password" required autofocus>
+        <button type="submit">Se connecter</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
